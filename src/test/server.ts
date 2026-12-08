@@ -16,6 +16,22 @@ export const server = setupServer(
     }),
   ),
   http.get(`${base}/auth/me`, () => HttpResponse.json({ data: admin })),
+  http.get(`${base}/admin/analytics/tools`, () =>
+    HttpResponse.json({
+      data: {
+        events: 0,
+        sessions: 0,
+        opens: 0,
+        generations: 0,
+        download_clicks: 0,
+        failures: 0,
+        groups: [],
+        total_groups: 0,
+        page: 1,
+        page_size: 20,
+      },
+    }),
+  ),
   http.get(`${base}/admin/analytics/sources`, () =>
     HttpResponse.json({
       data: {

@@ -10,6 +10,7 @@ import Layout, { ProtectedRoute } from './layout';
 import LoginPage from '@/features/auth/login-page';
 import { Button } from '@/components/ui/button';
 import { EmptyState, ErrorState, Loading } from '@/components/shared';
+const ToolsAnalyticsPage = lazy(() => import('@/features/tool-analytics/tools-page'));
 const SourcesPage = lazy(() => import('@/features/traffic/sources-page'));
 const DashboardPage = lazy(() => import('@/features/dashboard/dashboard-page'));
 const ArticlesPage = lazy(() => import('@/features/articles/articles-page'));
@@ -72,6 +73,7 @@ export const routes: RouteObject[] = [
                 children: [
                   { path: '/article-requests', element: waiting(<RequestsPage />) },
                   { path: '/traffic-sources', element: waiting(<SourcesPage />) },
+                  { path: '/tool-analytics', element: waiting(<ToolsAnalyticsPage />) },
                   { path: '/article-requests/:id', element: waiting(<RequestDetailPage />) },
                 ],
               },

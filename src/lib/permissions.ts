@@ -8,6 +8,6 @@ export const canEditArticle = (user: User, article: ArticleSummary) =>
 export const allowedPage = (role: Role, page: string) =>
   ['users', 'activity-logs', 'subscribers', 'contact-messages'].includes(page)
     ? isAdmin(role)
-    : ['article-requests', 'traffic-sources'].includes(page)
+    : ['article-requests', 'traffic-sources', 'tool-analytics'].includes(page)
       ? canReview(role)
       : true;

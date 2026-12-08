@@ -1,4 +1,5 @@
 import { AudienceOverview } from '@/features/audience/audience-overview';
+import { ToolAnalyticsOverview } from '@/features/tool-analytics/components';
 import { TrafficPanel } from '@/features/traffic/traffic-panel';
 import { CopyArticlesButton } from './copy-articles-button';
 import { useState } from 'react';
@@ -141,6 +142,7 @@ export default function DashboardPage() {
           onClick={() => {
             void client.invalidateQueries({ queryKey: ['dashboard'] });
             void client.invalidateQueries({ queryKey: ['traffic'] });
+            void client.invalidateQueries({ queryKey: ['tool-analytics'] });
           }}
         >
           <RefreshCw />
@@ -258,6 +260,7 @@ export default function DashboardPage() {
       )}
       {user?.role === 'admin' && <AudienceOverview />}
       {reviewer && <TrafficPanel />}
+      {reviewer && <ToolAnalyticsOverview />}
       <div
         className={`mt-7 grid items-start gap-6 ${reviewer ? '2xl:grid-cols-[minmax(0,1.7fr)_minmax(300px,1fr)]' : ''}`}
       >

@@ -71,3 +71,40 @@ string or null. Admin article responses expose `created_by_id` for ownership;
 `author_id` selects an independent author profile. `/admin/authors` is already
 integrated in the author picker. Media uploads now default to a 10 MiB input limit
 and are converted by the backend to center-cropped 1600×900 WebP images.
+
+## Tool Analytics
+
+Administrators and editors can open `/tool-analytics`; authors cannot access the
+route or its navigation item. The overview includes an aggregate last-30-days
+panel. Reports use the existing authenticated, uncached
+`GET /admin/analytics/tools` endpoint and private user/role query scopes.
+
+The report includes events, distinct browsing sessions, opens, successful
+`generated` events, download clicks, and failures. Download clicks are attempts,
+not verified file saves. Sessions are not unique people; grouped sessions can
+overlap and must not be summed. API failures show unavailable states rather than
+zero counts. The response is validated and unknown report fields are discarded.
+No QR payloads, passwords, contact details, logo images, or raw event records are
+requested or displayed.
+
+Periods are rolling 7/30/90/365 days with explicit UTC timestamps, within the
+backend's maximum 366-day window. Each refresh recomputes the rolling bounds.
+Groups are paginated on the server; summary totals come directly from the API,
+not from summing the visible page. Tool-option discovery follows all group pages.
+
+`src/features/tool-analytics/registry.ts` owns labels, tool-specific filters, and
+available breakdowns. Unknown tool IDs discovered in aggregate reports appear
+automatically with common tool/action/day breakdowns and a readable fallback
+label. A registry entry adds richer labels and filters without a new report page.
+New metrics or new backend grouping dimensions still require a matching API
+contract update. The current backend accepts `qr-generator` ingestion/filter IDs
+only; adding another tool requires backend ingestion support as well as website
+events. The dashboard alone cannot enable unsupported backend events.
+
+QR breakdowns cover QR type, action, UTC day, PNG/SVG download format, error code,
+logo usage, error correction, and export size. QR filters support type, download
+format, and logo presence; choosing a download format selects the download action.
+
+Deploy the matching backend with its existing `0008_tool_usage_events` migration
+and website ingestion configuration. This dashboard change runs no migrations,
+creates no database objects, and does not use or expose an ingestion secret.
